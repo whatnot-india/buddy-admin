@@ -68,7 +68,7 @@ const Dashboard = () => {
         setAllSales(res.data.data || res.data || [])
       })
   }
-  console.log(allSales)
+  // console.log(allSales)
 
   const reports = [
     {
@@ -273,7 +273,7 @@ const Dashboard = () => {
       return dateB - dateA;
     });
 
-    console.log(Promoters)
+    // console.log(Promoters)
 
   return (
     <React.Fragment>

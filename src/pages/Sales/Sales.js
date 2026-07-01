@@ -55,7 +55,7 @@ function Ventures() {
       
   }
 
-  console.log(Actin)
+  // console.log(Actin)
   
   const pagesVisited = pageNumber * listPerPage
   const lists = Actin.slice(pagesVisited, pagesVisited + listPerPage)
@@ -210,11 +210,13 @@ function Ventures() {
       let row = {}
       row["Promoter Name"] = item.promoter?.name || ""
       row["Store Name"] = item.promoter?.storeName || ""
+      row["Invoice Number"] = `${item.promoter.idNumber}/26/S-${item.invoiceNumber}` || ""
       row["Brand Name"] = item.brandName || ""
       row["Category Name"] = item.categoryName || ""
       row["Product Name"] = item.productName || ""
       row["Price"] = item.price || ""
       row["Selling Price"] = item.sellingPrice || ""
+      row["Quantity"] = item.quantity || ""
       row["Incentive"] = item.incentive || ""
       row["Invoice"] = URLS.Base + item.invoicePath
       return row
@@ -244,8 +246,6 @@ function Ventures() {
     saveAs(blob, "Sales_Export.csv")
     setExportModal(false)
   }
-
-  console.log(Actin)
   
   return (
     <React.Fragment>
@@ -304,6 +304,7 @@ function Ventures() {
                               <th>Product Name</th>
                               <th>Price</th>
                               <th>Selling Price</th>
+                              <th>Quantity</th>
                               <th>Serial Number</th>
                               <th>Incentive</th>
                               <th>Invoice</th>
@@ -335,6 +336,7 @@ function Ventures() {
                                 <td>{data.productName}</td>
                                 <td>{data.price}</td>
                                 <td>{data.sellingPrice}</td>
+                                <td>{data.quantity}</td>
                                 <td>{data.serialNumber}</td>
                                 <td>{data.incentive}</td>
                                 <td>

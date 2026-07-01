@@ -41,7 +41,10 @@ const SidebarContent = props => {
     if (item) {
       const currentPosition = item.offsetTop
       if (currentPosition > window.innerHeight) {
-        ref.current.getScrollElement().scrollTop = currentPosition - 300
+        ref.current.getScrollElement().scrollTo({
+          top: currentPosition - 300,
+          behavior: "smooth",
+        })
       }
     }
   }
